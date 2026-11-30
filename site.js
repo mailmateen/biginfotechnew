@@ -9562,6 +9562,12 @@ document.addEventListener('click',function(e){var b=e.target.closest?e.target.cl
 document.addEventListener('submit',function(e){
   var f=e.target; if(!f||!f.classList)return;
   var pg=f.closest('.spa-page'), id=pg?pg.id:'';
+  if(f.classList.contains('org-order-form')){e.preventDefault();e.stopPropagation();
+    var g2=function(n){return (f.elements[n].value||'').trim();};var d2=g2('applicant_dob').split('-');var dt2=d2.length===3?d2[2]+'-'+d2[1]+'-'+d2[0]:g2('applicant_dob');
+    go('*Organization DSC Order - Big Infotech*\n\n1. Applicant PAN Number: '+g2('applicant_pan').toUpperCase()+'\n2. Applicant Name: '+g2('applicant_name')+'\n3. Organization Legal Name: '+g2('org_name')+'\n4. Organization Unit/Department: '+g2('org_unit')+'\n5. Organization PAN: '+g2('org_pan').toUpperCase()+'\n6. Organization GSTIN: '+g2('org_gstin').toUpperCase()+'\n7. Organization Full Address: '+g2('org_address').replace(/\s+/g,' ')+'\n8. Applicant Email Id: '+g2('applicant_email')+'\n9. Applicant Mobile Number: '+g2('applicant_mobile')+'\n10. Applicant Date of Birth: '+dt2+'\n\nDocuments I will attach in this chat:\n- Applicant (Director/Applicant): Aadhaar Card, PAN Card\n- Authorized Signatory: PAN Card (any one of Other Director/Partner)\n- Organization: MCA Master Data / Partnership Deed, GST Registration Certificate\n\nPlease process my Organization Digital Signature Certificate application.');return;}
+  if(f.classList.contains('dsc-order-form')){e.preventDefault();e.stopPropagation();
+    var g=function(n){return (f.elements[n].value||'').trim();};var dd=g('dob').split('-');var dtxt=dd.length===3?dd[2]+'-'+dd[1]+'-'+dd[0]:g('dob');
+    go('*Individual DSC Order - Big Infotech*\n\nName (as per PAN): '+g('pan_name').toUpperCase()+'\nPAN Card No: '+g('pan_no').toUpperCase()+'\nAadhaar Card No: '+g('aadhaar_no')+'\nAadhaar Linked Mobile: '+g('aadhaar_mobile')+'\nEmail ID: '+g('email')+'\nDate of Birth (as per PAN): '+dtxt+'\n\nPlease process my Digital Signature Certificate application.');return;}
   if(f.classList.contains('subscribe-form')){e.preventDefault();e.stopPropagation();sub(f);return;}
   if(!f.classList.contains('default-form'))return;
   e.preventDefault();e.stopPropagation();
